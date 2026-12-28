@@ -256,8 +256,8 @@ $('say').innerHTML=L1([
  ['진행도',`전체 <b>${F(total)}건</b> 중 <b>${F(DT)}건</b> 완료, <b>${pc(DT,total)}%</b><br><small>${K.map(k=>`${CH[k].short} ${dn(k)}/${CH[k].target}`).join(' · ')}</small>`],
  ['브랜드 언급량',`누적 <b>${F(B?B.n:0)}건</b>, 하루 평균 ${A.v} → ${B.v}건 ${arrow(mchg,'%')}<br><small>쿠폰 판매글 제외</small>`],
  ['브랜드 검색량',`누적 <b>${F(QB?QB.n:0)}회</b>, 하루 평균 ${QA.v} → ${QB.v}회 ${arrow(qchg,'%')}`],
- ['브랜드 쿼리 SOV',`${SV.m}월 <b>${SV.q1.toFixed(2)}%</b>, 10개 브랜드 중 ${SV.qr}위 · 전월 ${SV.q0.toFixed(2)}% 대비 ${arrow(+(SV.q1-SV.q0).toFixed(2),'%p')}<br><small>피자·치킨 병행 브랜드의 검색량 기준 · 게시 이후(12월) 자료는 아직 없음</small>`],
- ['브랜드 버즈 SOV',`게시 후 <b>${SV.b1.toFixed(2)}%</b>, 10개 브랜드 중 ${SV.br}위 · 게시 전 ${SV.b0.toFixed(2)}% 대비 ${arrow(+(SV.b1-SV.b0).toFixed(2),'%p')}<br><small>피자·치킨 병행 브랜드의 언급량 기준 · ${SV.o?`캠페인 카페 글 ${SV.o}건을 빼면 ${SV.bx.toFixed(2)}%`:'캠페인으로 올린 게시물 포함'}</small>`]]);
+ ['쿼리 SOV',`${SV.m}월 <b>${SV.q1.toFixed(2)}%</b>, 10개 브랜드 중 ${SV.qr}위 · 전월 ${SV.q0.toFixed(2)}% 대비 ${arrow(+(SV.q1-SV.q0).toFixed(2),'%p')}<br><small>피자·치킨 병행 브랜드의 검색량 기준 · 게시 이후(12월) 자료는 아직 없음</small>`],
+ ['버즈 SOV',`게시 후 <b>${SV.b1.toFixed(2)}%</b>, 10개 브랜드 중 ${SV.br}위 · 게시 전 ${SV.b0.toFixed(2)}% 대비 ${arrow(+(SV.b1-SV.b0).toFixed(2),'%p')}<br><small>피자·치킨 병행 브랜드의 언급량 기준 · ${SV.o?`캠페인 카페 글 ${SV.o}건을 빼면 ${SV.bx.toFixed(2)}%`:'캠페인으로 올린 게시물 포함'}</small>`]]);
 $('say2').innerHTML=L1([
  ['전일 게시',`${md(yd)} 완료 <b>${YT}건</b> (${split()})${D.pending.length?`<br><small>카페 ${D.pending.length}건은 링크만 등록되어 완료 확인 중</small>`:''}`],
  ['오늘 예정',`카페 <b>${tp.length}건</b> · 남은 ${left}건을 마치려면 하루 약 <b>${Math.ceil(left/nd)}건</b> 필요`],
