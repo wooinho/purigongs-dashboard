@@ -204,6 +204,7 @@ details.vfs{margin-top:18px;border-top:1px solid var(--line)}details.vfs summary
 @media(max-width:560px){.kpi>div{padding:14px}.kpi strong{font-size:27px}.pb{grid-template-columns:48px 1fr 70px;gap:9px 10px;font-size:14px}.pb em{display:none}.sov2 .svt{grid-template-columns:92px 1fr 70px 50px}.bu{height:210px}}
 #chs{margin-top:14px}#ana .sov2{margin-top:14px}
 .up,.down{white-space:nowrap}
+body.out .sov2{grid-template-columns:1fr}body.out .sov2 .svt{grid-template-columns:150px 1fr 92px 74px}
 </style>
 </head>
 <body>
@@ -445,7 +446,7 @@ const out=async(all)=>{
    if(i<1||h<=H*1.1&&i>1){const f=Math.min(1,(X+H-y)/h);pdf.addImage(c,'JPEG',X+W*(1-f)/2,y,W*f,h*f,undefined,'FAST');return}
    const sl=Math.floor(H*c.width/W);const g=c.getContext('2d'),x0=Math.floor(c.width*.05),xw=Math.floor(c.width*.9);
    const flat=r=>{const a=g.getImageData(x0,r,xw,1).data;for(let k=4;k<a.length;k++)if(Math.abs(a[k]-a[k%4])>3)return false;return true};
-   for(let s=0,e,yy=y;s<c.height;s=e,yy=X){e=Math.min(c.height,s+Math.floor((X+H-yy)*c.width/W));if(e<c.height)for(let r=e;r>e-200;r--)if(flat(r)){e=r;break}
+   for(let s=0,e,yy=y;s<c.height;s=e,yy=X){e=Math.min(c.height,s+Math.floor((X+H-yy)*c.width/W));if(e<c.height)for(let r=e;r>e-1100;r--)if(flat(r)){e=r;break}
     if(s)pdf.addPage();const q=document.createElement('canvas');q.width=c.width;q.height=e-s;q.getContext('2d').drawImage(c,0,-s);pdf.addImage(q,'JPEG',X,yy,W,q.height*W/q.width,undefined,'FAST')}});
   const fn=`뿌리공스_대시보드_${all?'전체':'요약'}_${today}.pdf`;if(DL)await DL.save({filename:fn,data:pdf.output('blob')});else pdf.save(fn);say('PDF를 저장했습니다.')
 
